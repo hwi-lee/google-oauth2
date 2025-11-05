@@ -54,8 +54,13 @@ public class SecurityConfig {
 
                 // 요청 권한 설정
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login/**", "/oauth2/**", "/api/auth/health", "/api/auth/refresh", "/health").permitAll()
+                        // OAuth2 로그인 관련 경로 모두 허용
+                        .requestMatchers("/", "/error", "/login/**", "/oauth2/**").permitAll()
+                        // 인증 API 중 일부만 허용
+                        .requestMatchers("/api/auth/health", "/api/auth/refresh").permitAll()
+                        // /api/auth/me는 인증 필요
                         .requestMatchers("/api/auth/me").authenticated()
+                        // 나머지는 모두 인증 필요
                         .anyRequest().authenticated()
                 )
 
